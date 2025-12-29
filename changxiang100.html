@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>畅想运动在线预约</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: "Microsoft Yahei", sans-serif;
+        }
+        /* 顶部标题栏 - 背景调深为#2277FF（比原#3388FF深一点） */
+        .top-bar {
+            background-color: #2277FF; 
+            color: white;
+            text-align: center;
+            padding: 12px 0;
+            font-size: 16px;
+            position: relative;
+        }
+        /* 返回箭头 */
+        .top-bar .back-btn {
+            position: absolute;
+            left: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: white;
+            text-decoration: none;
+            font-size: 18px;
+        }
+        /* 页面容器 */
+        .page {
+            padding: 0;
+            display: none;
+            background-color: #f5f5f5;
+            height: calc(100vh - 90px);
+            overflow-y: auto;
+        }
+        .page.active {
+            display: block;
+        }
+        /* 非成绩页的基础样式 */
+        .page:not(#page4):not(#page5) {
+            padding: 15px;
+            background-color: white;
+        }
+        /* 列表项样式 */
+        .list-item {
+            padding: 15px 15px;
+            border-bottom: 1px solid #e5e5e5;
+            font-size: 14px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background-color: white;
+            cursor: pointer; /* 点击可进入的样式提示 */
+        }
+        /* 成绩页标题样式 */
+        #page4 h2, #page5 h2 {
+            font-size: 14px;
+            padding: 12px 15px;
+            background-color: #f9f9f9;
+            border-bottom: 1px solid #e5e5e5;
+            font-weight: normal;
+            margin-bottom: 0;
+        }
+        /* 箭头图标样式 */
+        .list-item::after {
+            content: ">";
+            color: #cccccc;
+            font-size: 12px;
+        }
+        /* 预约列表样式 */
+        .reserve-item {
+            border: 1px solid #eee;
+            border-radius: 5px;
+            padding: 15px;
+            margin-bottom: 10px;
+        }
+        .reserve-item h3 {
+            font-size: 16px;
+            margin-bottom: 8px;
+        }
+        .reserve-item .info {
+            font-size: 12px;
+            color: #666;
+            line-height: 1.5;
+            margin-bottom: 8px;
+        }
+        .reserve-item .btn-group {
+            display: flex;
+            justify-content: space-between;
+        }
+        .reserve-item .btn-group a {
+            color: #0066FF;
+            text-decoration: none;
+            font-size: 14px;
+        }
+        /* 照片页样式 - 提示改为红色+字体放大 */
+        .photo-page {
+            text-align: center;
+            padding: 20px;
+        }
+        .photo-page img {
+            width: 200px;
+            height: 260px;
+            border: 1px solid #eee;
+            margin-bottom: 20px;
+            object-fit: cover;
+        }
+        .photo-page .info {
+            font-size: 16px;
+            margin-bottom: 20px;
+        }
+        .photo-page .tips {
+            font-size: 14px; /* 字体稍放大（原12px） */
+            color: #FF0000; /* 改为红色 */
+            text-align: left;
+            line-height: 1.5;
+        }
+        /* 底部切换栏 */
+        .tab-bar {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            display: flex;
+            justify-content: space-around;
+            background: white;
+            border-top: 1px solid #eee;
+            padding: 10px 0;
+        }
+        .tab-bar button {
+            border: none;
+            background: none;
+            color: #666;
+            font-size: 14px;
+            cursor: pointer;
+        }
+        .tab-bar button.active {
+            color: #0066FF;
+        }
+    </style>
+</head>
+<body>
+    <!-- 顶部标题栏 -->
+    <div class="top-bar">
+        <a href="javascript:void(0)" class="back-btn">&lt;</a>
+        畅想运动在线预约
+    </div>
+
+    <!-- 1. 体能测试预约列表页 -->
+    <div class="page active" id="page1">
+        <h2>体能测试预约列表</h2>
+        <div style="color: #999; margin-top: 20px;">暂无预约信息</div>
+    </div>
+
+    <!-- 2. 我的预约列表页 -->
+    <div class="page" id="page2">
+        <h2>我的预约列表</h2>
+        <div class="reserve-item">
+            <h3>教育11月25日下午800/1000米测试</h3>
+            <div class="info">
+                预约项目: 女子800米跑<br>
+                测试地点: 操场<br>
+                预约时间: 2025-11-25 15:30:00
+            </div>
+            <div class="btn-group">
+                <a href="#">查看详情</a>
+                <a href="#">取消预约</a>
+            </div>
+        </div>
+        <div class="reserve-item">
+            <h3>小珠山800/1000米11月7日测试</h3>
+            <div class="info">
+                预约项目: 女子800米跑<br>
+                测试地点: 操场<br>
+                预约时间: 2025-11-07 15:00:00
+            </div>
+            <div class="btn-group">
+                <a href="#">查看详情</a>
+                <a href="#">取消预约</a>
+            </div>
+        </div>
+        <div class="reserve-item">
+            <h3>文理基础学院11月17日50米测试</h3>
+            <div class="info">
+                预约项目: 女子50米跑<br>
+                测试地点: 操场<br>
+                预约时间: 2025-11-17 14:30:00
+            </div>
+            <div class="btn-group">
+                <a href="#">查看详情</a>
+                <a href="#">取消预约</a>
+            </div>
+        </div>
+        <div class="reserve-item">
+            <h3>小珠山11月28日下午室内测试</h3>
+            <div class="info">
+                预约项目: 女子体重指数(BMI),女子坐位体前屈,女子肺活量,女子立定跳远,女子一分钟仰卧起坐<br>
+                测试地点: 启德楼103.101<br>
+                预约时间: 2025-11-28 14:50:00
+            </div>
+            <div class="btn-group">
+                <a href="#">查看详情</a>
+                <a href="#">取消预约</a>
+            </div>
+        </div>
+        <div class="reserve-item">
+            <h3>文理基础学院11月17日800/1000米测试</h3>
+            <div class="info">
+                预约项目: 女子800米跑
+            </div>
+            <div class="btn-group">
+                <a href="#">查看详情</a>
+                <a href="#">取消预约</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- 3. 我的照片页 -->
+    <div class="page" id="page3">
+        <h2>我的照片</h2>
+        <div class="photo-page">
+            <img src="https://p11-flow-imagex-download-sign.byteimg.com/tos-cn-i-a9rns2rl98/307cace2b5b64d99a561488febed5e50.png~tplv-a9rns2rl98-24:720:720.png?rcl=20251229123447A7F34707C0DD5C50C2C6&rk3s=8e244e95&rrcfp=8a172a1a&x-expires=1767587687&x-signature=wo7SANfKfGgsoBU8pcnutXdVwQA%3D" alt="贾茗淇 个人照片">
+            <div class="info">贾茗淇 20250200113 25计算机1</div>
+            <div class="tips">
+                提示说明: (上传后不能更改, 请认真上传)<br>
+                请认真阅读以下内容, 并确保上传照片符合下列要求:<br>
+                1、背景白色, 表情自然, 正视镜头, 请勿美颜。<br>
+                2、免冠, 头发不遮盖面部、耳朵, 发型不凌乱, 不化浓妆, 不带口罩、墨镜、帽子、围巾等饰品。<br>
+                3、不得衣衫不整、着过于暴露服饰, 不做夸张姿势, 不打手势, 不眨眼睛。<br>
+                4、不得上传违反中华人民共和国法律、法规及政策规定的有关内容。
+            </div>
+        </div>
+    </div>
+
+    <!-- 4. 成绩查询入口页（图二） -->
+    <div class="page" id="page4">
+        <h2>体测标题</h2>
+        <!-- 点击该列表项进入成绩详情页（图三） -->
+        <div class="list-item" onclick="showPage(5)">
+            2025年国家学生体质健康测试
+        </div>
+    </div>
+
+    <!-- 5. 成绩查询详情页（图三） -->
+    <div class="page" id="page5">
+        <h2>2025年国家学生体质健康测试成绩列表</h2>
+        <div class="list-item">总成绩: 待开放</div>
+        <div class="list-item">身高/体重: 1.643m/66.6kg (BMI:24.7kg/m²) (分数: 80.0)</div>
+        <div class="list-item">肺活量: 3593.0ml (分数: 100.0)</div>
+        <div class="list-item">仰卧起坐: 40个 (分数: 74.0)</div>
+        <div class="list-item">坐位体前屈: 21.2cm (分数: 85.0)</div>
+        <div class="list-item">立定跳远: 141.0cm (分数: 40.0)</div>
+        <div class="list-item">50米跑: 15.1s (分数: 0.0)</div>
+        <div class="list-item">800米跑: 4.43(分.秒) (分数: 50.0)</div>
+    </div>
+
+    <!-- 底部切换按钮 -->
+    <div class="tab-bar">
+        <button onclick="showPage(1)" class="active">体能测试预约</button>
+        <button onclick="showPage(2)">我的预约</button>
+        <button onclick="showPage(3)">我的照片</button>
+        <button onclick="showPage(4)">成绩查询</button>
+    </div>
+
+    <script>
+        // 切换页面的函数
+        function showPage(pageNum) {
+            const pages = document.querySelectorAll('.page');
+            pages.forEach(page => page.classList.remove('active'));
+            const buttons = document.querySelectorAll('.tab-bar button');
+            buttons.forEach(btn => btn.classList.remove('active'));
+            document.getElementById(`page${pageNum}`).classList.add('active');
+            // 底部按钮仅对应前4个页面
+            if(pageNum <= 4) {
+                buttons[pageNum-1].classList.add('active');
+            }
+        }
+        
+        // 页面加载默认显示第一个页面
+        window.onload = function() {
+            showPage(1);
+        }
+    </script>
+</body>
+</html>
